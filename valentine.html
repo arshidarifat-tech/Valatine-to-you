@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(to bottom,#ff758c,#ff7eb3);
+  font-family: Arial;
+  text-align:center;
+  color:white;
+  overflow-x:hidden;
+}
+
+h1{
+  margin-top:25px;
+  animation: fadeIn 2s;
+}
+
+h2{
+  animation: fadeIn 3s;
+}
+
+p{
+  font-size:20px;
+}
+
+img{
+  width:220px;
+  border-radius:20px;
+  margin:10px;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+button{
+  margin-top:20px;
+  padding:15px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#secretMessage, #finalMessage{
+  display:none;
+  font-size:24px;
+  margin-top:20px;
+  animation: fadeIn 2s;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+.heart{
+  position:fixed;
+  color:white;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Rinshad, this is for you ❤️</h1>
+
+<h2>Happy Valentine 💕</h2>
+
+<p>
+This is our first Valentine together 💖<br>
+You make my life happier every day.
+</p>
+
+<!-- SONG -->
+<audio autoplay loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PHOTOS -->
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+
+<br>
+
+<button onclick="showLove()">Click if you love me ❤️</button>
+
+<div id="secretMessage">
+❤️ I know you love me ❤️ <br><br>
+💕 I love you too 💕 <br><br>
+<button onclick="finalSurprise()">One more surprise 😌</button>
+</div>
+
+<div id="finalMessage">
+💖 You are stuck with me forever 😌❤️ 💖
+</div>
+
+<script>
+function showLove(){
+  document.getElementById("secretMessage").style.display="block";
+}
+
+function finalSurprise(){
+  document.getElementById("finalMessage").style.display="block";
+
+  for(let i=0;i<40;i++){
+    createHeart();
+  }
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(20+Math.random()*40)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
